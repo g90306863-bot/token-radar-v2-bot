@@ -47,6 +47,15 @@
       <aside class="detail panel" id="detail-panel" aria-live="polite"></aside>
     </section>
 
+    <section class="compare-tray panel" id="compare-tray" aria-labelledby="compare-heading">
+      <div class="panel-heading compare-heading">
+        <div><div class="eyebrow">SIDE BY SIDE</div><h2 id="compare-heading">Compare tray <span id="compare-count" class="compare-count">0 / 3 selected</span></h2></div>
+        <button class="compare-clear" type="button" data-clear-compare>Clear all</button>
+      </div>
+      <div class="compare-empty" id="compare-empty"><span class="compare-empty-mark">⊞</span><strong>No protocols selected</strong><p>Add up to three protocols from the board or detail panel. Press <kbd>c</kbd> to compare the open protocol.</p></div>
+      <div id="compare-content" class="compare-content" hidden><div class="compare-chips" id="compare-chips"></div><div class="compare-scroll"><table class="compare-table" id="compare-table"></table></div></div>
+    </section>
+
     <section class="below-grid">
       <article class="panel method-panel"><div class="panel-heading"><div><div class="eyebrow">TRANSPARENCY</div><h2>How the model works</h2></div><span class="section-icon">ƒ</span></div><code class="formula-block" id="formula-bottom">—</code><ul class="notes-list" id="notes"></ul></article>
       <article class="panel comps-panel"><div class="panel-heading"><div><div class="eyebrow">REFERENCE SET</div><h2>Comparable multiples</h2></div><span class="section-icon">×</span></div><div class="mini-table-wrap"><table class="mini-table"><thead><tr><th>Category</th><th>Median mcap / TVL</th><th>n</th></tr></thead><tbody id="comparables"></tbody></table></div></article>

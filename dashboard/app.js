@@ -38,7 +38,7 @@
   }
 
   const allRows = radar.rows;
-  const state = { query:'', category:'', chain:'', grade:'', watch:false, minTvl:0, sort:'rank', direction:1, selected:null };
+  const state = { query:'', category:'', chain:'', grade:'', watch:false, minTvl:0, sort:'rank', direction:1, selected:null, compare:[] };
   const params = new URLSearchParams(location.hash.replace(/^#/, ''));
   if (params.get('filter') === 'watchlist') state.watch = true;
   state.category = params.get('cat') || '';
@@ -122,7 +122,7 @@
       <td><span class="change ${changeTone}">${pct(change)}</span><div class="change-track ${changeTone}"><span style="width:${changeWidth}%"></span></div></td>
       <td class="age-cell">${age(row.age_days)}</td>
       <td><span class="money implied">${money(row.implied_value_usd)}</span><div class="value-ratio">${(number(row.implied_value_usd) / Math.max(1, number(row.tvl_usd))).toFixed(2)}× TVL</div><div class="value-track"><span style="width:${valueWidth}%"></span></div></td>
-      <td><span class="score-num">${number(row.score).toFixed(1)}</span>${gradeBadge(row.grade)}</td>
+      <td><span class="score-num">${number(row.score).toFixed(1)}</span>${gradeBadge(row.grade)} <button class="compare-add ${state.compare.includes(row.slug) ? 'is-added' : ''}" type="button" data-compare="${esc(row.slug)}" aria-label="${state.compare.includes(row.slug) ? 'Remove from' : 'Add to'} compare">${state.compare.includes(row.slug) ? '✓' : '+'}</button></td>
     </tr>`;
   }
 
@@ -143,9 +143,13 @@
         if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); select(tr.dataset.slug); }
       });
     });
+    rowsRoot.querySelectorAll('[data-compare]').forEach(button => button.addEventListener('click', event => {
+      event.stopPropagation(); toggleCompare(button.dataset.compare);
+    }));
     if (!state.selected || !allRows.some(row => row.slug === state.selected)) state.selected = visible[0]?.slug || allRows[0]?.slug || null;
     rowsRoot.querySelectorAll('tr').forEach(tr => tr.classList.toggle('selected', tr.dataset.slug === state.selected));
     renderDetail(findRow(state.selected));
+    renderCompare();
   }
 
   function findRow(slug) { return allRows.find(row => row.slug === slug) || null; }
@@ -173,6 +177,7 @@
     detailRoot.innerHTML = `<div class="detail-top">
       <div class="detail-rank">RANK #${esc(row.rank)} <span class="operator">/</span> PRE-TOKEN</div>
       <div class="detail-title-row"><div class="detail-title"><h2>${esc(row.name)}</h2><div class="detail-slug">${esc(row.slug)}</div></div><div class="detail-grade">${gradeBadge(row.grade)}<span>${number(row.score).toFixed(1)}</span></div></div>
+      <button class="compare-action ${state.compare.includes(row.slug) ? 'is-added' : ''}" type="button" data-detail-compare="${esc(row.slug)}">${state.compare.includes(row.slug) ? '✓ In compare tray' : '+ Add to compare'}</button>
       <div class="detail-valuation"><div><label>Implied value</label><div class="detail-value">${money(row.implied_value_usd)}</div></div><div class="detail-watch">${row.watchlist ? '<span class="tag tag-watch">WATCHLIST</span>' : '<span class="tag tag-early">early</span>'}</div></div>
     </div>
     <div class="detail-facts">${factMarkup}</div>
@@ -186,6 +191,52 @@
       <div class="build-row"><div class="build-label">Implied value<span class="build-input">Rounded model estimate</span></div><div class="build-value result">= ${money(row.implied_value_usd)}</div></div>
     </div>
     <div class="farm" id="farm-plan"><div class="farm-head"><h3>Suggested farm plan</h3><div class="farm-chips"><span class="farm-chip">${esc(row.farm_cost || '—')}</span><span class="farm-chip">${esc(row.farm_time || '—')}</span></div></div><ol>${steps}</ol></div>`;
+    detailRoot.querySelector('[data-detail-compare]').addEventListener('click', () => toggleCompare(row.slug));
+  }
+
+  function toggleCompare(slug) {
+    if (!findRow(slug)) return;
+    state.compare = state.compare.includes(slug) ? state.compare.filter(item => item !== slug) :
+      state.compare.length < 3 ? [...state.compare, slug] : state.compare;
+    renderRows();
+  }
+
+  function removeCompare(slug) {
+    state.compare = state.compare.filter(item => item !== slug);
+    renderRows();
+  }
+
+  function renderCompare() {
+    const tray = document.getElementById('compare-tray');
+    const selected = state.compare.map(findRow).filter(Boolean);
+    const empty = document.getElementById('compare-empty');
+    const content = document.getElementById('compare-content');
+    document.getElementById('compare-count').textContent = `${selected.length} / 3 selected`;
+    empty.hidden = selected.length > 0;
+    content.hidden = selected.length === 0;
+    document.getElementById('compare-chips').innerHTML = selected.map(row =>
+      `<span class="compare-chip">${esc(row.name)}<button type="button" data-remove="${esc(row.slug)}" aria-label="Remove ${esc(row.name)}">×</button></span>`).join('');
+    const fields = [
+      ['Rank', row => `#${esc(row.rank)}`, row => -number(row.rank)],
+      ['Grade', row => gradeBadge(row.grade), row => -String(row.grade || 'D').charCodeAt(0)],
+      ['TVL', row => money(row.tvl_usd), row => number(row.tvl_usd)],
+      ['7d change', row => pct(row.change_7d), row => number(row.change_7d)],
+      ['Age', row => age(row.age_days), row => number(row.age_days)],
+      ['Implied value', row => money(row.implied_value_usd), row => number(row.implied_value_usd)],
+      ['Category multiple', row => `${number(row.multiple).toFixed(2)}×`, row => number(row.multiple)],
+      ['Growth factor', row => `× ${number(row.growth_factor).toFixed(2)}`, row => number(row.growth_factor)],
+      ['Age factor', row => `× ${number(row.age_factor).toFixed(2)}`, row => number(row.age_factor)],
+      ['Chain factor', row => `× ${number(row.chain_factor).toFixed(2)}`, row => number(row.chain_factor)],
+      ['Risk factor', row => `× ${number(row.risk_factor).toFixed(2)}`, row => number(row.risk_factor)],
+      ['Top farm step', row => esc((row.farm_steps || [])[0] || '—'), () => null]
+    ];
+    document.getElementById('compare-table').innerHTML = `<thead><tr><th>Metric</th>${selected.map(row => `<th>${esc(row.name)}<small>${esc(row.category || '')}</small></th>`).join('')}</tr></thead><tbody>${fields.map(([label, render, score]) => {
+      const scored = selected.map((row, index) => ({index, value:score(row)})).filter(item => item.value !== null);
+      const best = scored.length ? scored.reduce((winner, item) => item.value > winner.value ? item : winner).index : -1;
+      return `<tr><th>${esc(label)}</th>${selected.map((row, index) => `<td class="${index === best ? 'compare-best' : ''}">${render(row)}</td>`).join('')}</tr>`;
+    }).join('')}</tbody>`;
+    document.querySelectorAll('[data-remove]').forEach(button => button.addEventListener('click', () => removeCompare(button.dataset.remove)));
+    tray.querySelector('[data-clear-compare]').disabled = selected.length === 0;
   }
 
   function select(slug, updateHash = true) {
@@ -262,6 +313,10 @@
     document.getElementById('tvl-label').textContent = money(0);
     applyFilters();
   });
+  document.querySelector('[data-clear-compare]').addEventListener('click', () => {
+    state.compare = [];
+    renderRows();
+  });
   document.querySelectorAll('thead [data-sort]').forEach(button => button.addEventListener('click', () => {
     const key = button.dataset.sort;
     if (state.sort === key) state.direction *= -1;
@@ -269,6 +324,9 @@
     renderRows();
   }));
   document.addEventListener('keydown', event => {
+    if (event.key.toLowerCase() === 'c' && !['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName) && state.selected) {
+      event.preventDefault(); toggleCompare(state.selected);
+    }
     if (event.key === '/' && !['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName)) {
       event.preventDefault(); document.getElementById('search').focus();
     }

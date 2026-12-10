@@ -915,6 +915,188 @@ tbody tr.selected td:first-child {
   text-align:center;
   color:var(--muted);
 }
+.compare-tray {
+  margin-top:14px;
+  overflow:hidden;
+  border-color:#234050;
+  background:linear-gradient(145deg,#0d1b2b,#091522);
+}
+.compare-heading {
+  padding-bottom:11px;
+  border-bottom:1px solid var(--line);
+}
+.compare-heading h2 {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:9px;
+  font-size:15px;
+  margin-top:3px;
+}
+.compare-count {
+  padding:4px 7px;
+  border:1px solid #25493f;
+  border-radius:20px;
+  background:#10271f;
+  color:var(--mint);
+  font:9px ui-monospace,monospace;
+  letter-spacing:.02em;
+}
+.compare-clear,.compare-action,.compare-add {
+  border:1px solid #294257;
+  border-radius:6px;
+  color:#a9bdcb;
+  background:#102033;
+  cursor:pointer;
+  transition:background .16s,border-color .16s,color .16s,transform .16s;
+}
+.compare-clear {
+  padding:7px 10px;
+  font:600 10px ui-monospace,monospace;
+}
+.compare-clear:hover:not(:disabled),.compare-action:hover,.compare-add:hover {
+  border-color:#3d8a79;
+  color:var(--mint);
+  background:#143126;
+}
+.compare-clear:disabled {
+  opacity:.42;
+  cursor:default;
+}
+.compare-empty {
+  min-height:126px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  color:var(--muted);
+  text-align:center;
+}
+.compare-empty[hidden],.compare-content[hidden] { display:none; }
+.compare-empty-mark {
+  display:grid;
+  place-items:center;
+  width:31px;
+  height:31px;
+  margin-bottom:7px;
+  border:1px solid #274352;
+  border-radius:9px;
+  background:#102332;
+  color:var(--teal);
+  font-size:18px;
+}
+.compare-empty strong {
+  color:#c9d6df;
+  font-size:12px;
+}
+.compare-empty p {
+  max-width:440px;
+  margin-top:4px;
+  font-size:10px;
+}
+.compare-empty kbd {
+  padding:1px 5px;
+  border:1px solid #344a5c;
+  border-radius:4px;
+  color:var(--mint);
+  background:#0c1927;
+  font:10px ui-monospace,monospace;
+}
+.compare-content { padding:0 14px 14px; }
+.compare-chips {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  padding:12px 0 10px;
+}
+.compare-chip {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  max-width:100%;
+  padding:5px 6px 5px 10px;
+  border:1px solid #264255;
+  border-radius:20px;
+  background:#102033;
+  color:#c5d4df;
+  font-size:10px;
+}
+.compare-chip button {
+  width:18px;
+  height:18px;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:#1a3042;
+  color:#9cb2c2;
+  cursor:pointer;
+  font-size:14px;
+  line-height:18px;
+}
+.compare-chip button:hover { color:var(--coral); background:#38212c; }
+.compare-scroll { overflow-x:auto; scrollbar-color:#263b50 transparent; }
+.compare-table {
+  width:100%;
+  min-width:620px;
+  border-collapse:collapse;
+  text-align:left;
+}
+.compare-table th,.compare-table td {
+  padding:9px 12px;
+  border-top:1px solid #1b2b3c;
+  vertical-align:middle;
+}
+.compare-table thead th {
+  border-top:0;
+  color:#d9e4eb;
+  font-size:11px;
+  font-weight:650;
+}
+.compare-table thead th:first-child { width:145px; color:var(--muted); }
+.compare-table thead small {
+  display:block;
+  margin-top:3px;
+  color:#6f8599;
+  font-size:9px;
+  font-weight:500;
+}
+.compare-table tbody th {
+  color:#8297aa;
+  font-size:10px;
+  font-weight:600;
+  white-space:nowrap;
+}
+.compare-table td {
+  color:#c5d3dd;
+  font-size:11px;
+  min-width:120px;
+}
+.compare-table tr:hover td,.compare-table tr:hover th { background:#101e2d; }
+.compare-table td.compare-best {
+  color:var(--mint);
+  background:#10302688;
+  box-shadow:inset 2px 0 #35d9a0;
+}
+.compare-add {
+  width:21px;
+  height:21px;
+  padding:0;
+  margin-left:5px;
+  vertical-align:middle;
+  font-size:14px;
+  line-height:18px;
+}
+.compare-add.is-added,.compare-action.is-added {
+  border-color:#286754;
+  color:var(--mint);
+  background:#102b22;
+}
+.compare-action {
+  margin-top:10px;
+  padding:6px 9px;
+  font:600 9px ui-monospace,monospace;
+}
 .below-grid {
   display:grid;
   grid-template-columns:1.06fr .82fr 1.16fr;
