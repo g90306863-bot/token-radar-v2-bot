@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Token Launch Radar</title>
+  <link rel="stylesheet" href="app.css">
+  <script defer src="../data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="radar-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="13"/><circle cx="24" cy="24" r="6"/><path d="M24 4v20l14.2-14.2"/><circle class="blip" cx="34.5" cy="13.5" r="2.6"/></svg></div>
+        <div><h1>Token Launch Radar</h1><p>Pre-token protocols ranked by implied value <span class="dot-sep">·</span> snapshot <b id="as-of">—</b></p></div>
+      </div>
+      <div class="header-chips"><span class="chip"><i class="live-dot"></i> Snapshot loaded</span><span class="chip" id="source-chip">SOURCE · —</span></div>
+    </header>
+
+    <section class="stat-band" aria-label="Snapshot statistics" id="stat-band"></section>
+    <section class="model-strip">
+      <div class="model-icon">ƒ</div><div class="model-copy"><div class="eyebrow">VALUATION MODEL</div><code id="formula">—</code><p>Comparable market multiples are adjusted for momentum, operating history, chain reach, and category risk.</p></div>
+      <div class="honesty"><span class="honesty-mark">!</span><span>Records no token is <strong>not proof</strong> it has none.</span></div>
+    </section>
+
+    <section class="filters" aria-label="Board filters">
+      <label class="searchbox"><span class="search-icon">⌕</span><input id="search" type="search" placeholder="Search protocols or slugs" autocomplete="off"><kbd>/</kbd></label>
+      <select id="category"><option value="">All categories</option></select>
+      <select id="chain"><option value="">All chains</option></select>
+      <select id="grade"><option value="">All grades</option><option>A</option><option>B</option><option>C</option><option>D</option></select>
+      <label class="toggle"><input id="watch-only" type="checkbox"><span class="toggle-ui"></span><span>Watchlist</span></label>
+      <label class="tvl-filter"><span>Min TVL <b id="tvl-label">$0</b></span><input id="min-tvl" type="range" min="0" max="100" value="0"></label>
+      <button class="reset" id="reset" type="button">Reset <span>↺</span></button>
+      <div class="showing" id="showing">Showing —</div>
+    </section>
+
+    <section class="workspace">
+      <div class="board panel">
+        <div class="panel-heading"><div><div class="eyebrow">RANKED BOARD</div><h2>Pre-token universe <span class="tiny-live"><i></i> LIVE SNAPSHOT</span></h2></div><div class="board-meta" id="board-meta">—</div></div>
+        <div class="table-scroll"><table><thead><tr>
+          <th><button data-sort="rank">Rank <span class="sort-mark"></span></button></th><th><button data-sort="name">Protocol <span class="sort-mark"></span></button></th><th>Category</th><th>Chain</th><th><button data-sort="tvl_usd">TVL <span class="sort-mark"></span></button></th><th><button data-sort="change_7d">7d change <span class="sort-mark"></span></button></th><th><button data-sort="age_days">Age <span class="sort-mark"></span></button></th><th><button data-sort="implied_value_usd">Implied value <span class="sort-mark"></span></button></th><th><button data-sort="score">Score <span class="sort-mark"></span></button></th>
+        </tr></thead><tbody id="rows"></tbody></table><div id="empty" class="empty-state" hidden><span>⌕</span><strong>No protocols match</strong><p>Try changing a filter or search term.</p></div></div>
+      </div>
+      <aside class="detail panel" id="detail-panel" aria-live="polite"></aside>
+    </section>
+
+    <section class="below-grid">
+      <article class="panel method-panel"><div class="panel-heading"><div><div class="eyebrow">TRANSPARENCY</div><h2>How the model works</h2></div><span class="section-icon">ƒ</span></div><code class="formula-block" id="formula-bottom">—</code><ul class="notes-list" id="notes"></ul></article>
+      <article class="panel comps-panel"><div class="panel-heading"><div><div class="eyebrow">REFERENCE SET</div><h2>Comparable multiples</h2></div><span class="section-icon">×</span></div><div class="mini-table-wrap"><table class="mini-table"><thead><tr><th>Category</th><th>Median mcap / TVL</th><th>n</th></tr></thead><tbody id="comparables"></tbody></table></div></article>
+      <article class="panel live-panel"><div class="panel-heading"><div><div class="eyebrow">SEPARATE UNIVERSE</div><h2>Set aside: token already trades</h2></div><span class="live-badge">LIVE TOKEN</span></div><div id="live-summary" class="live-summary"></div><div class="mini-table-wrap"><table class="mini-table live-table"><thead><tr><th>Protocol</th><th>Category</th><th>TVL</th><th>Mcap</th></tr></thead><tbody id="live-examples"></tbody></table></div><p class="live-note">These protocols are excluded from the pre-token rankings because a token marker is present in the snapshot.</p></article>
+    </section>
+    <footer><span>Token Launch Radar <b>·</b> a snapshot, not a promise</span><span>Records no token is not proof it has none.</span></footer>
+  </main>
+</body>
+</html>
